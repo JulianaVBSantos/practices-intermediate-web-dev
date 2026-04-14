@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo da Tabuada</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #333;
+    }
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #3a3a3a;
+    }
+    #question {
+      font-size: 1.5em;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100px;
+      padding: 8px;
+      text-align: center;
+      font-size: 1.2em;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #5563DE;
+      color: white;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #3546b0;
+    }
+    #score {
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Jogo da Tabuada</h1>
+    <div id="question"></div>
+    <input type="number" id="answer" placeholder="Resposta">
+    <br>
+    <button onclick="verificarResposta()">Responder</button>
+    <div id="score"></div>
+  </div>
+
+  <script>
+    let num1, num2;
+    let tentativas = 0;
+    let erros = 0;
+    let pontos = 0;
+
+    function novoDesafio() {
+      num1 = Math.floor(Math.random() * 9) + 2;
+      num2 = Math.floor(Math.random() * 9) + 2;
+      document.getElementById('question').innerText = `${num1} x ${num2} = ?`;
+      document.getElementById('answer').value = '';
+      document.getElementById('answer').focus();
+    }
+
+    function verificarResposta() {
+      const resposta = parseInt(document.getElementById('answer').value);
+      if (isNaN(resposta)) return alert('Digite um número!');
+
+      tentativas++;
+      if (resposta === num1 * num2) {
+        pontos++;
+        alert('✅ Correto!');
+      } else {
+        erros++;
+        pontos--;
+        alert(`❌ Errado! A resposta era ${num1 * num2}`);
+      }
+
+      if (tentativas >= 10 || erros >= 3) {
+        encerrarJogo();
+      } else {
+        novoDesafio();
+      }
+    }
+
+    function encerrarJogo() {
+      document.getElementById('question').innerText = 'Fim de jogo!';
+      document.getElementById('score').innerText = `Pontuação final: ${pontos}`;
+      document.querySelector('button').disabled = true;
+    }
+
+    novoDesafio();
+  </script>
+</body>
+</html>
